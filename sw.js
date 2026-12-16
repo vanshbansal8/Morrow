@@ -1,7 +1,7 @@
-const CACHE = 'morrow-v5';
+const CACHE = 'morrow-v11';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
-  './icon-192.png', './icon-512.png', './logo.svg'
+  './icon-48.png', './icon-192.png', './icon-512.png', './favicon.ico', './favicon.svg', './logo.svg', './refresh.html', './refresh.js'
 ];
 
 self.addEventListener('install', event => {
@@ -21,10 +21,15 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
+  const refreshOnVisit = request.mode === 'navigate' || ['style', 'script', 'manifest'].includes(request.destination);
   event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request).then(response => {
+    (refreshOnVisit ? fetch(request).then(response => {
       if (response.ok) caches.open(CACHE).then(cache => cache.put(request, response.clone()));
       return response;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => caches.match(request).then(cached => cached || caches.match('./index.html'))) :
+      caches.match(request).then(cached => cached || fetch(request).then(response => {
+        if (response.ok) caches.open(CACHE).then(cache => cache.put(request, response.clone()));
+        return response;
+      }).catch(() => caches.match('./index.html'))))
   );
 });

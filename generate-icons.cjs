@@ -63,5 +63,13 @@ function makeIcon(size) {
   ]);
 }
 
-for (const size of [192, 512]) fs.writeFileSync(`icon-${size}.png`, makeIcon(size));
-console.log('Generated Morrow install icons (192×192 and 512×512).');
+for (const size of [48, 192, 512]) fs.writeFileSync(`icon-${size}.png`, makeIcon(size));
+
+// Windows desktop shortcuts commonly use a .ico favicon. PNG-backed ICO is
+// supported by modern Windows and keeps this generation dependency-free.
+const png = makeIcon(48);
+const header = Buffer.alloc(6); header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(1, 4);
+const entry = Buffer.alloc(16); entry[0] = 48; entry[1] = 48; entry[2] = 0; entry[3] = 0;
+entry.writeUInt16LE(1, 4); entry.writeUInt16LE(32, 6); entry.writeUInt32LE(png.length, 8); entry.writeUInt32LE(22, 12);
+fs.writeFileSync('favicon.ico', Buffer.concat([header, entry, png]));
+console.log('Generated Morrow desktop and install icons (ICO, 48×48, 192×192, and 512×512).');
