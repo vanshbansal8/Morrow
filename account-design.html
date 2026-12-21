@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morrow — Account screen design</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f2ed;--paper:#fffefa;--ink:#1e302b;--muted:#63756b;--line:#dce4da;--accent:#327e6e;--soft:#e3eee8;--field:#f5f6f1;--error:#a44635;color-scheme:light}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+body:has(#dark:checked){--bg:#111916;--paper:#19231f;--ink:#edf1eb;--muted:#a6b4aa;--line:#34443a;--accent:#91cdb4;--soft:#233a31;--field:#222e29;--error:#ffac97;color-scheme:dark}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{min-height:100vh;min-height:100dvh;padding:clamp(16px,3vw,42px);display:grid;grid-template-rows:auto 1fr auto;gap:24px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:43px;height:43px;border-radius:14px}
+.word{font:600 27px Georgia,serif;letter-spacing:-1.4px}
+.word span{color:var(--accent)}
+.word small{display:block;font:700 8px system-ui;letter-spacing:1.5px;color:var(--muted)}
+.theme{border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;color:var(--muted);background:var(--paper);font-size:12px}
+#dark:focus-visible~.page .theme,#feedback:focus-visible~.page .feedback-label,#login:focus-visible~.page label[for=login],#signup:focus-visible~.page label[for=signup]{outline:3px solid var(--accent);outline-offset:3px}
+.layout{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:1.06fr .94fr;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:var(--paper);box-shadow:0 24px 70px #18352b16}
+.art{position:relative;isolation:isolate;overflow:hidden;min-height:540px;padding:clamp(28px,5vw,65px);display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 62%,#365e4a,#18352b 62%,#10251e);color:#f2f1e6}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.art .eyebrow{color:#b5d5c1}
+.art h1{position:relative;font:500 clamp(40px,5.4vw,74px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:18px 0}
+.art h1 em{color:#b6dfc8;font-weight:400}
+.art p{color:#c5d5c7;max-width:340px}
+.orbit{position:absolute;z-index:-1;width:80%;aspect-ratio:1;left:10%;bottom:-27%;border:1px solid #d7ead52a;border-radius:50%;box-shadow:0 0 0 28px #d7ead50a,0 0 0 58px #d7ead508,0 0 0 90px #d7ead506}
+.orbit:before{content:"";position:absolute;top:0;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:#f0c987;box-shadow:0 0 24px #f0c98790}
+.artfoot{display:flex;align-items:center;gap:9px;font-size:11px;color:#c4d6c6}
+.artfoot:before{content:"";height:1px;width:28px;background:#b6dfc8}
+.panel{padding:clamp(25px,5vw,62px);display:flex;flex-direction:column;justify-content:center}
+.panel .eyebrow{color:var(--accent)}
+.panel h2{font:500 clamp(32px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:10px 0}
+.desc{color:var(--muted);margin:0 0 24px}
+.tabs{display:flex;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--field);gap:4px;margin-bottom:25px}
+.tabs label{flex:1;text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--muted)}
+#login:checked~.page label[for=login],#signup:checked~.page label[for=signup]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #19392c12;font-weight:650}
+.screen{display:none}
+#login:checked~.page .login,#signup:checked~.page .signup{display:block}
+.field-label{display:block;font-size:12px;font-weight:650;margin:16px 0 6px}
+.field{min-height:46px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--muted);font-size:14px}
+.feedback{display:none;color:var(--error);font-size:12px;margin:6px 0}
+#feedback:checked~.page .feedback{display:block}
+#feedback:checked~.page .field{border-color:var(--error)}
+.action{margin-top:24px;background:var(--accent);color:var(--paper);border-radius:12px;padding:13px;text-align:center;font-weight:700}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}
+footer{color:var(--muted);font-size:12px}
+.feedback-label{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.layout{grid-template-columns:1fr;border-radius:24px}.art{min-height:190px;padding:24px}.art h1{font-size:36px;margin:8px 0}.art p,.artfoot{display:none}.orbit{width:42%;left:auto;right:4%;bottom:-75%}.panel{padding:24px}.page{gap:15px}footer{flex-wrap:wrap}}
+@media(max-width:360px){.page{padding:12px}.panel{padding:18px}.art{min-height:155px}}
+</style>
+</head>
+<body>
+<input class="sr" type="checkbox" id="dark">
+<input class="sr" type="radio" name="screen" id="login" checked>
+<input class="sr" type="radio" name="screen" id="signup">
+<input class="sr" type="checkbox" id="feedback">
+<div class="page">
+<header><div class="brand"><img src="./favicon.svg" alt=""><div class="word">Morrow<span>.</span><small>STUDY, AT YOUR PACE</small></div></div><label class="theme" for="dark">◐ Theme</label></header>
+<main class="layout">
+<section class="art"><div class="orbit" aria-hidden="true"></div><div><div class="eyebrow">Morrow workspace</div><h1>Make space<br>for <em>study.</em></h1><p>Your focus, notes, and recall practice in one calm workspace.</p></div><div class="artfoot">Study · Reset · Repeat</div></section>
+<section class="panel">
+<div class="tabs" aria-label="Choose account screen"><label for="login">Log in</label><label for="signup">Sign up</label></div>
+<div class="screen login"><div class="eyebrow">Your workspace</div><h2>Welcome back.</h2><p class="desc">Continue to your Morrow study space.</p>
+<span class="field-label">Email address</span><div class="field">you@example.com</div><p class="feedback">Enter a valid email address.</p>
+<span class="field-label">Password</span><div class="field">••••••••••••</div><p class="feedback">Enter your password to continue.</p>
+<div class="action">Log in →</div><p class="hint">Forgot password?</p></div>
+<div class="screen signup"><div class="eyebrow">Start your workspace</div><h2>Create an account.</h2><p class="desc">Set up a Morrow space for your study tools.</p>
+<span class="field-label">Email address</span><div class="field">you@example.com</div><p class="feedback">Enter a valid email address.</p>
+<span class="field-label">Password</span><div class="field">••••••••••••</div><p class="feedback">Check the password field.</p>
+<div class="action">Create account →</div><p class="hint">Already have an account? Choose Log in above.</p></div>
+</section>
+</main>
+<footer><span>Visual preview · sample fields</span><label class="feedback-label" for="feedback">Show form feedback</label></footer>
+</div>
+</body>
+</html>

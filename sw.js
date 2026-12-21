@@ -1,7 +1,7 @@
-const CACHE = 'morrow-v11';
+const CACHE = 'morrow-v12';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
-  './icon-48.png', './icon-192.png', './icon-512.png', './favicon.ico', './favicon.svg', './logo.svg', './refresh.html', './refresh.js'
+  './icon-48.png', './icon-192.png', './icon-512.png', './favicon.ico', './favicon.svg', './logo.svg', './refresh.html', './refresh.js', './auth.js', './auth.css', './config.js', './vendor/supabase.js'
 ];
 
 self.addEventListener('install', event => {

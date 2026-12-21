@@ -1,0 +1,38 @@
+#auth{--bg:#f3f2ed;--paper:#fffefa;--ink:#1e302b;--muted:#63756b;--line:#dce4da;--accent:#327e6e;--field:#f5f6f1;--error:#a44635;position:fixed;inset:0;z-index:1000;overflow:auto;padding:clamp(16px,3vw,42px);display:flex;flex-direction:column;gap:24px;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+body.dark #auth{--bg:#111916;--paper:#19231f;--ink:#edf1eb;--muted:#a6b4aa;--line:#34443a;--accent:#91cdb4;--field:#222e29;--error:#ffac97}
+#auth[hidden],#auth [hidden]{display:none}
+#auth *{box-sizing:border-box}
+#auth button{font:inherit;cursor:pointer}
+#auth button:disabled{opacity:.55;cursor:default}
+#auth :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#auth header{display:flex;align-items:center;justify-content:space-between}
+#auth .brand{display:flex;align-items:center;gap:11px}
+#auth .brand img{width:43px;height:43px;border-radius:14px}
+#auth .word{font:600 27px Georgia,serif;letter-spacing:-1.4px}
+#auth .word span{color:var(--accent)}
+#auth .word small{display:block;font:700 8px system-ui;letter-spacing:1.5px;color:var(--muted)}
+#auth .theme{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:var(--paper);color:var(--muted);font-size:12px}
+#auth .layout{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:1.06fr .94fr;flex-shrink:0;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:var(--paper);box-shadow:0 24px 70px #18352b16}
+#auth .art{position:relative;isolation:isolate;overflow:hidden;min-height:540px;padding:clamp(28px,5vw,65px);display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 62%,#365e4a,#18352b 62%,#10251e);color:#f2f1e6}
+#auth .eyebrow{font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:var(--accent)}
+#auth .art .eyebrow{color:#b5d5c1}
+#auth h1{font:500 clamp(40px,5.4vw,74px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:18px 0}
+#auth h1 em{color:#b6dfc8;font-weight:400}
+#auth .art p{color:#c5d5c7;max-width:340px}
+#auth .orbit{position:absolute;z-index:-1;width:80%;aspect-ratio:1;left:10%;bottom:-27%;border:1px solid #d7ead52a;border-radius:50%;box-shadow:0 0 0 28px #d7ead50a,0 0 0 58px #d7ead508,0 0 0 90px #d7ead506}
+#auth .orbit:before{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#f0c987;box-shadow:0 0 24px #f0c98790}
+#auth .artfoot{font-size:11px;color:#c4d6c6}
+#auth .panel{padding:clamp(25px,5vw,62px);display:flex;flex-direction:column;justify-content:center}
+#auth h2{font:500 clamp(32px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:10px 0}
+#auth .desc{color:var(--muted);margin:0 0 24px}
+#auth .tabs{display:flex;gap:4px;padding:4px;margin-bottom:25px;border:1px solid var(--line);border-radius:14px;background:var(--field)}
+#auth .tabs button{flex:1;padding:10px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:13px}
+#auth .tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:650}
+#auth label{display:block;font-size:12px;font-weight:650;margin-top:16px}
+#auth input{display:block;width:100%;min-height:46px;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:16px system-ui}
+#auth .msg{min-height:18px;margin:8px 0;font-size:12px;color:var(--error)}
+#auth .msg.ok{color:var(--muted)}
+#auth .action{width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:var(--paper);font-weight:700}
+#auth .link{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);font-size:12px}
+#logout{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--paper);color:var(--ink);cursor:pointer}
+@media(max-width:760px){#auth .layout{grid-template-columns:1fr;border-radius:24px}#auth .art{min-height:180px;padding:24px}#auth h1{font-size:36px;margin:8px 0}#auth .art p,#auth .artfoot,#auth .orbit{display:none}#auth .panel{padding:24px}}
